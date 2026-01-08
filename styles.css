@@ -1,0 +1,404 @@
+/* リセット & 基本設定 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+               'ヒラギノ角ゴ ProN W3', Meiryo, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* コンテナ */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ヘッダー */
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: #48bb78;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #38a169;
+}
+
+.btn-secondary {
+  background: #4299e1;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #3182ce;
+}
+
+.btn-danger {
+  background: #f56565;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #e53e3e;
+}
+
+.summary {
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* メインコンテンツ */
+.main {
+  padding: 30px;
+}
+
+.week-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 1.1rem;
+  color: #718096;
+}
+
+/* 日カード */
+.day-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.day-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.day-header {
+  text-align: center;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #edf2f7;
+  margin-bottom: 15px;
+}
+
+.day-header h2 {
+  font-size: 1.3rem;
+  color: #2d3748;
+  margin-bottom: 5px;
+}
+
+.daily-total {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #667eea;
+  margin-top: 5px;
+}
+
+/* 食事カード */
+.meal-card {
+  background: linear-gradient(135deg, #fdfbfb 0%, #f7f7f7 100%);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-left: 4px solid #667eea;
+}
+
+.meal-card:last-child {
+  margin-bottom: 0;
+}
+
+.meal-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4a5568;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dish-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dish {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.dish-name {
+  font-size: 0.95rem;
+  color: #2d3748;
+  font-weight: 500;
+  flex: 1;
+}
+
+.replace-btn {
+  background: #edf2f7;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.replace-btn:hover {
+  background: #667eea;
+  transform: rotate(180deg);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.meal-calories {
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #48bb78;
+  margin-top: 8px;
+}
+
+/* レスポンシブデザイン */
+
+/* タブレット（768px〜1024px）*/
+@media (min-width: 768px) and (max-width: 1024px) {
+  .week-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* モバイル（<768px）*/
+@media (max-width: 767px) {
+  body {
+    padding: 10px;
+  }
+
+  .header {
+    padding: 20px 15px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px 20px;
+  }
+
+  .summary {
+    font-size: 1rem;
+    padding: 10px 15px;
+    width: 100%;
+  }
+
+  .main {
+    padding: 20px 15px;
+  }
+
+  .week-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .day-card {
+    padding: 15px;
+  }
+
+  .day-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .meal-label {
+    font-size: 0.95rem;
+  }
+
+  .dish-name {
+    font-size: 0.9rem;
+  }
+
+  .replace-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+}
+
+/* デスクトップ（>1024px）*/
+@media (min-width: 1025px) {
+  .week-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .header h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* 超ワイドスクリーン（>1400px）*/
+@media (min-width: 1400px) {
+  .week-container {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.day-card {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.day-card:nth-child(1) { animation-delay: 0.05s; }
+.day-card:nth-child(2) { animation-delay: 0.1s; }
+.day-card:nth-child(3) { animation-delay: 0.15s; }
+.day-card:nth-child(4) { animation-delay: 0.2s; }
+.day-card:nth-child(5) { animation-delay: 0.25s; }
+.day-card:nth-child(6) { animation-delay: 0.3s; }
+.day-card:nth-child(7) { animation-delay: 0.35s; }
+
+/* スクロールバーのカスタマイズ（Webkit系ブラウザ）*/
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #764ba2;
+}
+
+/* アクセシビリティ */
+.btn:focus,
+.replace-btn:focus {
+  outline: 3px solid #4299e1;
+  outline-offset: 2px;
+}
+
+/* 印刷用スタイル */
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .container {
+    box-shadow: none;
+  }
+
+  .controls {
+    display: none;
+  }
+
+  .replace-btn {
+    display: none;
+  }
+
+  .day-card {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
